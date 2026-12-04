@@ -1,0 +1,19 @@
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+secrets/
+
+# Build & Temporary Artifacts
+_tmp/
+*.app/
+*.icns
+*.iconset/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store

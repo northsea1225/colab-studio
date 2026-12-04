@@ -1,0 +1,18 @@
+[Unit]
+Description=On-demand Colab Studio multi-GPU Ollama controller and kernel keeper
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=GOOGLE_APPLICATION_CREDENTIALS=/etc/colab-qwen/adc.json
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/colab-qwen/config.env
+ExecStart=/opt/colab-qwen/.venv/bin/python /opt/colab-qwen/controller.py
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=30
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
